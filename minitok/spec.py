@@ -36,6 +36,8 @@ import json
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from .regex_compiler import RegexSyntaxError, compile_regex
+
 
 class SpecError(ValueError):
     """Raised when a token specification is invalid."""
@@ -72,5 +74,53 @@ def load_spec(source: str | Path) -> TokenSpec:
     Returns a TokenSpec preserving the declared order (order defines
     priority for maximal-munch tie-breaking: earlier = higher priority).
     """
-    # TODO(PART A1): implement
-    raise NotImplementedError("load_spec is not implemented yet (Part A1)")
+    if isinstance(source, Path) or not source.lstrip().startswith("{"):
+        with open(source, encoding="utf-8") as f:
+            text = f.read()
+    else:
+        text = source
+
+    try:
+        data = json.loads(_keep_regex_escapes(text))
+    except json.JSONDecodeError as e:
+        raise SpecError(f"malformed JSON: {e}")
+
+    if not isinstance(data, dict) or not isinstance(data.get("tokens"), list):
+        raise SpecError('spec must be an object with a "tokens" list')
+    if not data["tokens"]:
+        raise SpecError('"tokens" list is empty')
+
+    spec = TokenSpec()
+    for t in data["tokens"]:
+        if not isinstance(t, dict) or not t.get("name"):
+            raise SpecError("every token class needs a name")
+        name = t["name"]
+        regex = t.get("regex", "")
+        if name in spec.names:
+            raise SpecError(f"duplicate token name {name!r}")
+        if not regex:
+            raise SpecError(f"empty regex for {name!r}")
+        try:
+            nfa = compile_regex(regex)
+        except RegexSyntaxError as e:
+            raise SpecError(f"bad regex for {name!r}: {e}")
+        if nfa.simulate(""):
+            raise SpecError(f"regex for {name!r} can match the empty string")
+        spec.tokens.append(TokenClass(name, regex, bool(t.get("skip", False))))
+    return spec
+
+
+def _keep_regex_escapes(text: str) -> str:
+    out = []
+    i = 0
+    while i < len(text):
+        if text[i] == "\\" and i + 1 < len(text):
+            if text[i + 1] in '"\\/bfnrtu':
+                out.append(text[i:i + 2])
+            else:
+                out.append("\\\\" + text[i + 1])
+            i += 2
+        else:
+            out.append(text[i])
+            i += 1
+    return "".join(out)
