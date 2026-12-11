@@ -127,3 +127,6 @@ Partial bonus is not awarded; the gate is all-or-nothing.
    run at least once (even if red).
 2. **Final submission:** the last push before the deadline announced on
    Blackboard is graded.
+ 
+ # Tools used:
+ I used Claude (Anthropic) as an AI assistant on this project, I wasn't helped with the core algorithms I was only assisted in clarifying some problems.

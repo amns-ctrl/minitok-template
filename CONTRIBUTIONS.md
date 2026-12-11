@@ -7,8 +7,7 @@ write "Individual work" in the table below.
 
 | Name | Student ID | GitHub username |
 |---|---|---|
-| <!-- full name --> | <!-- ID --> | <!-- @username --> |
-| <!-- full name --> | <!-- ID --> | <!-- @username --> |
+| Abdulwahab Mohamed| 202204981 | @amns-ctrl |
 
 ## Contributions
 
@@ -17,5 +16,4 @@ report sections). The shares must sum to 100%.
 
 | Member | Main contributions | Approx. share |
 |---|---|---|
-| <!-- name --> | <!-- e.g. A1 spec loader, A2 regex parser, CLI, report §comparison --> | <!-- % --> |
-| <!-- name --> | <!-- e.g. A3 determinization, A4 scanner, examples, report §theory --> | <!-- % --> |
+|  Abdulwahab Mohamed> |  Individual work  | 100% |

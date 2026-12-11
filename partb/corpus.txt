@@ -1,0 +1,55 @@
+# Part 1: code
+
+def tokenize(text, dfa):
+    position = 0
+    tokens = []
+    while position < len(text):
+        state = dfa.start
+        last_accept = None
+        for index in range(position, len(text)):
+            state = dfa.step(state, text[index])
+            if state == None:
+                break
+            if state in dfa.accepts:
+                last_accept = (dfa.accepts[state], index + 1)
+        if last_accept == None:
+            raise ScanError(position)
+        position = last_accept[1]
+    return tokens
+
+total = 3.14159 + x_1 * 2
+ratio = total / 0.001
+if total >= 42 & ratio != 7:
+    counter_value = counter_value + 1
+    print("Done", counter_value, 1234567890, 2026)
+matrix = [[1, 2, 3], [4, 5, 6]]
+config = {"name": "minitok", "version": 1.0, "debug": 0}
+_private_helper = get_user_id(account_number, 99999)
+result = compute_eigenvalues(matrix) % 360
+
+# Part 2: prose
+
+Modern language models do not read characters; they read tokens. Before any
+neural network runs, a tokenizer segments the raw text into pieces. In this
+project, we built a tokenizer from regular expressions: each expression is
+compiled into a nondeterministic finite automaton using Thompson's construction,
+and all the automata are joined and determinized with the subset construction.
+The result is one deterministic machine that scans the input by longest match!
+
+Is that how ChatGPT works? Not exactly. Production tokenizers use byte pair
+encoding, which learns frequent fragments from data. A common word like the
+becomes a single token, but a rare word like pneumonoultramicroscopicsilicovolcanoconiosis
+or antidisestablishmentarianism is split into many fragments. Proper nouns
+such as Abdulwahab, Sakhir, Muharraq and Sipser are also interesting cases.
+
+Numbers are another difference: the year 2026, the value 3.14159, the
+constant 299792458 and the big integer 12345678901234567890 are each one token
+for our scanner, but a byte pair encoder splits long digit strings into
+groups of at most three digits.
+
+Emoji are hard too 🙂 🚀 🎉 👍 🤖 ❤️ 🇧🇭 because each one is several
+bytes in UTF-8, and a rare emoji can cost more than one token.
+
+Finally, regular languages cannot count: the language of balanced brackets
+(((like this))) is not regular, so no DFA, and no tokenizer of this kind,
+can check that brackets match. That job belongs to a context-free grammar.
